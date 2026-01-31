@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<title>🔥 Fireshit Converter 🔥</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Roboto',sans-serif;}
+body{background:#0b0f1a;color:white;display:flex;justify-content:center;align-items:center;height:100vh;}
+.container{background:#111827;padding:30px;border-radius:20px;width:500px;text-align:center;box-shadow:0 0 40px rgba(255,90,0,0.3);}
+h1{margin-bottom:20px;color:#f97316;text-shadow:0 0 15px #f97316;}
+input,select{width:100%;padding:12px;margin:10px 0;border-radius:10px;border:none;font-size:16px;}
+button{width:100%;padding:12px;margin-top:15px;background:#f97316;color:#111827;font-weight:bold;border:none;border-radius:10px;font-size:16px;cursor:pointer;transition:all 0.3s;}
+button:hover{background:#ea580c;transform:scale(1.05);}
+.output{margin-top:20px;word-break:break-all;font-size:15px;color:#facc15;}
+.output a{color:#f97316;text-decoration:none;font-weight:bold;}
+.copy-btn{background:#2563eb;color:white;padding:8px 15px;border:none;border-radius:8px;margin-left:10px;cursor:pointer;transition:all 0.2s;}
+.copy-btn:hover{background:#1d4ed8;transform:scale(1.1);}
+.agent-label{margin-top:10px;font-weight:bold;}
+</style>
+</head>
+<body>
+
+<div class="container">
+<h1>🔥 Fireshit Converter 🔥</h1>
+<input id="link" placeholder="Wklej link CN produktu..." />
+<p class="agent-label">Wybierz agenta:</p>
+<select id="agent">
+  <option value="kakkobuy">KakkoBuy</option>
+  <option value="cnfans">CNFans</option>
+</select>
+<button onclick="convert()">Convert + Affcode Fireshit</button>
+
+<div class="output" id="out"></div>
+</div>
+
+<script>
+const affcodes = {
+  kakkobuy: "Fireshit",
+  cnfans: "5150363"
+};
+
+function convert(){
+  const raw = document.getElementById("link").value.trim();
+  const agent = document.getElementById("agent").value;
+  if(!raw){ alert("Wklej link produktu!"); return; }
+
+  let final = "";
+
+  if(agent === "kakkobuy"){
+    const encoded = encodeURIComponent(raw);
+    final = `https://www.kakobuy.com/item/details?url=${encoded}&affcode=${affcodes.kakkobuy}`;
+  } else if(agent === "cnfans"){
+    final = `https://cnfans.com/register?ref=${affcodes.cnfans}&url=${encodeURIComponent(raw)}`;
+  }
+
+  document.getElementById("out").innerHTML = `
+    <a href="${final}" target="_blank">${final}</a>
+    <button class="copy-btn" onclick="copyLink()">📋 Kopiuj</button>
+  `;
+}
+
+function copyLink(){
+  const link = document.querySelector(".output a").href;
+  navigator.clipboard.writeText(link);
+  alert("Link skopiowany do schowka ✅");
+}
+</script>
+
+</body>
+</html>
